@@ -6,4 +6,10 @@ pdf-engine: lualatex
 template: rapport
 metadata-files:
   - ${USERDATA}/metadata/rapport.yaml
-citeproc: true
+filters:
+  - include.lua
+  - comment.lua
+  - vars.lua
+  - callout.lua
+  - pagebreak.lua
+  - citeproc

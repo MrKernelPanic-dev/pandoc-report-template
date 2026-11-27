@@ -3,7 +3,14 @@ from: markdown+smart
 to: pdf
 pdf-engine: lualatex
 standalone: true
+template: templates/rapport.latex
 metadata-files:
   - metadata.yaml
-citeproc: true
+filters:
+  - filters/include.lua     # d'abord : les chapitres inclus passent par les filtres suivants
+  - filters/comment.lua
+  - filters/vars.lua
+  - filters/callout.lua
+  - filters/pagebreak.lua
+  - citeproc                # en dernier : les citations des chapitres inclus sont résolues
 resource-path: [".", "images"]

@@ -18,11 +18,11 @@ pandoc rapport.md -s -o rapport.html
 pandoc rapport.md -o rapport.docx
 ```
 
-Les options de génération sont rangées dans `defaults/pdf.yaml`, les réglages communs dans `metadata.yaml`, et le modèle LaTeX dans `templates/` :
+Les options de génération sont rangées dans `defaults/pdf.yaml`, les réglages communs dans `metadata.yaml`, le modèle LaTeX dans `templates/` et les filtres Lua dans `filters/` :
 
 ```bash
 mkdir -p dist
-pandoc -d defaults/pdf.yaml --template=templates/rapport.latex -L filters/include.lua -L filters/comment.lua -L filters/callout.lua -L filters/pagebreak.lua -L filters/vars.lua rapport.md -o dist/rapport.pdf
+pandoc -d defaults/pdf.yaml rapport.md -o dist/rapport.pdf
 ```
 
 ## Installation du modèle
