@@ -30,7 +30,9 @@ revisions:
 :::
 
 Ce document décrit la version {{version}} de l'API.
-Le service de facturation expose une API REST. Chaque requête est authentifiée par un jeton OAuth 2.0[^oauth].
+Le service de facturation expose une API REST.
+Chaque requête est authentifiée par un jeton OAuth 2.0[^oauth],
+transmis dans un en-tête HTTP.
 
 [^oauth]: Transmis dans l'en-tête `Authorization`.
 
@@ -40,7 +42,8 @@ La version 1 de l'API ne sera plus maintenue après juin 2027.
 
 ## Formats
 
-Les échanges se font en JSON, les exports en CSV.
+Les échanges se font en JSON,
+les exports en CSV.
 
 ::: {.note title="Pagination"}
 Les listes sont paginées par curseur.

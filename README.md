@@ -15,7 +15,6 @@ Chaque commit correspond à une étape de l'article : `git log --reverse` permet
 `defaults/commun.yaml` regroupe les options partagées (métadonnées, filtres, citations).
 Chaque format ajoute les siennes. `reference.docx` porte les styles Word de la charte, dont le style de paragraphe « Encadré » utilisé par `filters/callout.lua`.
 
-
 ```bash
 mkdir -p dist
 pandoc -d defaults/commun.yaml -d defaults/pdf.yaml  rapport.md -o dist/rapport.pdf
@@ -33,3 +32,13 @@ pandoc -d defaults/commun.yaml -d defaults/docx.yaml rapport.md -o dist/rapport.
 pandoc -d rapport note.md -o note.pdf
 ```
 
+
+## Écrire pour Git
+
+Les sources suivent la convention des [retours à la ligne sémantiques](https://sembr.org/) :
+une phrase, ou une proposition, par ligne.
+Le rendu est identique, et les diffs restent lisibles :
+
+```bash
+git diff --word-diff
+```
