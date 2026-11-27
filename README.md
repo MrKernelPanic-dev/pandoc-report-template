@@ -15,6 +15,15 @@ Chaque commit correspond à une étape de l'article : `git log --reverse` permet
 `defaults/commun.yaml` regroupe les options partagées (métadonnées, filtres, citations).
 Chaque format ajoute les siennes. `reference.docx` porte les styles Word de la charte, dont le style de paragraphe « Encadré » utilisé par `filters/callout.lua`.
 
+Le `Makefile` ne régénère que ce qui a changé :
+
+```bash
+make        # dist/rapport.pdf, dist/rapport.html et dist/rapport.docx
+make clean
+```
+
+Ce qui revient à :
+
 ```bash
 mkdir -p dist
 pandoc -d defaults/commun.yaml -d defaults/pdf.yaml  rapport.md -o dist/rapport.pdf
