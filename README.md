@@ -45,3 +45,14 @@ pandoc -d defaults/html.yaml --metadata-file=metadata.yaml \
   -L filters/callout.lua -L filters/pagebreak.lua --citeproc \
   rapport.md -o dist/rapport.html
 ```
+
+### Document Word
+
+`reference.docx` porte les styles de la charte : titres colorés et style de paragraphe « Encadré » utilisé par `filters/callout.lua`.
+
+```bash
+pandoc -d defaults/docx.yaml --metadata-file=metadata.yaml \
+  -L filters/include.lua -L filters/comment.lua -L filters/vars.lua \
+  -L filters/callout.lua -L filters/pagebreak.lua --citeproc \
+  rapport.md -o dist/rapport.docx
+```
