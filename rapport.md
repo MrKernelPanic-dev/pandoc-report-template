@@ -4,12 +4,10 @@ subtitle: "Version publique"
 author:
   - Jean Ticien
   - Éva Vouar
-date: 2026-11-08
 abstract: |
   Ce document décrit les points d'entrée de l'API de facturation,
   les formats d'échange et les codes d'erreur.
 bibliography: references.bib
-version: "2.3.0"
 confidentiality: Interne
 logo: images/logo.pdf
 revisions:

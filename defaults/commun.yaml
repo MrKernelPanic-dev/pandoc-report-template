@@ -6,6 +6,7 @@ metadata-files:
 filters:
   - filters/include.lua
   - filters/comment.lua
+  - filters/git-revision.lua
   - filters/vars.lua
   - filters/callout.lua
   - filters/pagebreak.lua
