@@ -12,17 +12,15 @@ Chaque commit correspond à une étape de l'article : `git log --reverse` permet
 
 ## Génération
 
-```bash
-pandoc rapport.md -o rapport.pdf
-pandoc rapport.md -s -o rapport.html
-pandoc rapport.md -o rapport.docx
-```
+`defaults/commun.yaml` regroupe les options partagées (métadonnées, filtres, citations).
+Chaque format ajoute les siennes. `reference.docx` porte les styles Word de la charte, dont le style de paragraphe « Encadré » utilisé par `filters/callout.lua`.
 
-Les options de génération sont rangées dans `defaults/pdf.yaml`, les réglages communs dans `metadata.yaml`, le modèle LaTeX dans `templates/` et les filtres Lua dans `filters/` :
 
 ```bash
 mkdir -p dist
-pandoc -d defaults/pdf.yaml rapport.md -o dist/rapport.pdf
+pandoc -d defaults/commun.yaml -d defaults/pdf.yaml  rapport.md -o dist/rapport.pdf
+pandoc -d defaults/commun.yaml -d defaults/html.yaml rapport.md -o dist/rapport.html
+pandoc -d defaults/commun.yaml -d defaults/docx.yaml rapport.md -o dist/rapport.docx
 ```
 
 ## Installation du modèle
@@ -35,24 +33,3 @@ pandoc -d defaults/pdf.yaml rapport.md -o dist/rapport.pdf
 pandoc -d rapport note.md -o note.pdf
 ```
 
-### Page HTML
-
-La configuration commune à tous les formats n'arrive qu'à l'étape 22. En attendant, les filtres sont passés sur la ligne de commande :
-
-```bash
-pandoc -d defaults/html.yaml --metadata-file=metadata.yaml \
-  -L filters/include.lua -L filters/comment.lua -L filters/vars.lua \
-  -L filters/callout.lua -L filters/pagebreak.lua --citeproc \
-  rapport.md -o dist/rapport.html
-```
-
-### Document Word
-
-`reference.docx` porte les styles de la charte : titres colorés et style de paragraphe « Encadré » utilisé par `filters/callout.lua`.
-
-```bash
-pandoc -d defaults/docx.yaml --metadata-file=metadata.yaml \
-  -L filters/include.lua -L filters/comment.lua -L filters/vars.lua \
-  -L filters/callout.lua -L filters/pagebreak.lua --citeproc \
-  rapport.md -o dist/rapport.docx
-```

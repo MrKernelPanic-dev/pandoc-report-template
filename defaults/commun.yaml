@@ -1,0 +1,13 @@
+# defaults/commun.yaml : options partagées par tous les formats
+from: markdown+smart
+standalone: true
+metadata-files:
+  - metadata.yaml
+filters:
+  - filters/include.lua
+  - filters/comment.lua
+  - filters/vars.lua
+  - filters/callout.lua
+  - filters/pagebreak.lua
+  - citeproc
+resource-path: [".", "images"]
