@@ -63,6 +63,8 @@ $$T(n) = 2\,T(n/2) + O(n)$$
 
 Un mot [important]{.surligne} dans la phrase.
 
+\newpage
+
 # Références {.unnumbered}
 
 ::: {#refs}
