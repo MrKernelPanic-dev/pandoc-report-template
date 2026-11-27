@@ -9,6 +9,17 @@ lang: fr-FR
 abstract: |
   Ce document décrit les points d'entrée de l'API de facturation,
   les formats d'échange et les codes d'erreur.
+documentclass: article
+papersize: a4
+fontsize: 11pt
+geometry: margin=2.5cm
+mainfont: Libertinus Serif
+sansfont: Fira Sans
+monofont: Fira Mono
+toc: true
+toc-depth: 2
+numbersections: true
+colorlinks: true
 ---
 
 # Contexte

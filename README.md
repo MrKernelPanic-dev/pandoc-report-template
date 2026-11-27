@@ -17,3 +17,9 @@ pandoc rapport.md -o rapport.pdf
 pandoc rapport.md -s -o rapport.html
 pandoc rapport.md -o rapport.docx
 ```
+
+À partir de l'étape 6, les polices du système exigent LuaLaTeX :
+
+```bash
+pandoc rapport.md --pdf-engine=lualatex -o rapport.pdf
+```
