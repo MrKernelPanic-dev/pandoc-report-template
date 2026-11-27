@@ -13,8 +13,33 @@ abstract: |
 
 # Contexte
 
-Le service de facturation expose une API REST.
+Le service de facturation expose une API REST. Chaque requête est authentifiée par un jeton OAuth 2.0[^oauth].
+
+[^oauth]: Transmis dans l'en-tête `Authorization`.
+
+::: warning
+La version 1 de l'API ne sera plus maintenue après juin 2027.
+:::
 
 ## Formats
 
 Les échanges se font en JSON, les exports en CSV.
+
+| Format | Usage     |
+|:-------|----------:|
+| JSON   | échanges  |
+| CSV    | exports   |
+
+: Formats acceptés
+
+## Performances
+
+La durée de traitement croît en $O(n \log n)$.
+
+$$T(n) = 2\,T(n/2) + O(n)$$
+
+Un mot [important]{.surligne} dans la phrase.
+
+## Annexes {#annexes .unnumbered}
+
+![Vue d'ensemble](images/archi.png){width=80%}
