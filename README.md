@@ -9,3 +9,11 @@ Chaque commit correspond à une étape de l'article : `git log --reverse` permet
 
 - [pandoc](https://pandoc.org/) 3.11 ou plus récent
 - une distribution LaTeX avec LuaLaTeX (TeX Live, MacTeX ou MiKTeX)
+
+## Génération
+
+```bash
+pandoc rapport.md -o rapport.pdf
+pandoc rapport.md -s -o rapport.html
+pandoc rapport.md -o rapport.docx
+```
