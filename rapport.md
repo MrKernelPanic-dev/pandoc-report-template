@@ -20,6 +20,8 @@ toc: true
 toc-depth: 2
 numbersections: true
 colorlinks: true
+bibliography: references.bib
+link-citations: true
 ---
 
 # Contexte
@@ -35,6 +37,8 @@ La version 1 de l'API ne sera plus maintenue après juin 2027.
 ## Formats
 
 Les échanges se font en JSON, les exports en CSV.
+Ce découpage est décrit par @fowler2002.
+D'autres approches existent [voir @evans2003, chap. 5].
 
 | Format | Usage     |
 |:-------|----------:|
@@ -51,6 +55,11 @@ $$T(n) = 2\,T(n/2) + O(n)$$
 
 Un mot [important]{.surligne} dans la phrase.
 
-## Annexes {#annexes .unnumbered}
+# Références {.unnumbered}
+
+::: {#refs}
+:::
+
+# Annexes {#annexes .unnumbered}
 
 ![Vue d'ensemble](images/archi.png){width=80%}

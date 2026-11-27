@@ -18,8 +18,8 @@ pandoc rapport.md -s -o rapport.html
 pandoc rapport.md -o rapport.docx
 ```
 
-À partir de l'étape 6, les polices du système exigent LuaLaTeX :
+À partir de l'étape 6, les polices du système exigent LuaLaTeX, et l'étape 7 résout les citations avec `--citeproc` :
 
 ```bash
-pandoc rapport.md --pdf-engine=lualatex -o rapport.pdf
+pandoc rapport.md --citeproc --pdf-engine=lualatex -o rapport.pdf
 ```
