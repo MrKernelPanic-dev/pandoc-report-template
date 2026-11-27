@@ -51,3 +51,15 @@ Le rendu est identique, et les diffs restent lisibles :
 ```bash
 git diff --word-diff
 ```
+
+## Génération reproductible
+
+Le `Dockerfile` fige la version de pandoc et ajoute à l'image officielle les paquets LaTeX et les polices du modèle :
+
+```bash
+docker build -t pandoc-rapport:3.11 .
+docker run --rm -v "$PWD:/data" -u "$(id -u):$(id -g)" pandoc-rapport:3.11 \
+  -d defaults/commun.yaml -d defaults/pdf.yaml rapport.md -o dist/rapport.pdf
+```
+
+Les fichiers générés, dans `dist/`, ne sont pas versionnés.
