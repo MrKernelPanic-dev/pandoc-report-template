@@ -12,3 +12,9 @@ toc: true
 toc-depth: 2
 numbersections: true
 link-citations: true
+header-includes: |
+  ```{=latex}
+  \usepackage{fancyhdr}
+  \pagestyle{fancy}
+  \fancyfoot[L]{Usage interne}
+  ```
