@@ -18,8 +18,9 @@ pandoc rapport.md -s -o rapport.html
 pandoc rapport.md -o rapport.docx
 ```
 
-À partir de l'étape 6, les polices du système exigent LuaLaTeX, et l'étape 7 résout les citations avec `--citeproc` :
+Les options de génération sont rangées dans `defaults/pdf.yaml`, et les réglages communs dans `metadata.yaml` :
 
 ```bash
-pandoc rapport.md --citeproc --pdf-engine=lualatex -o rapport.pdf
+mkdir -p dist
+pandoc -d defaults/pdf.yaml rapport.md -o dist/rapport.pdf
 ```

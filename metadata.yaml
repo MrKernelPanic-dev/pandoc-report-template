@@ -1,0 +1,14 @@
+# metadata.yaml : réglages communs à tous les rapports
+lang: fr-FR
+documentclass: article
+papersize: a4
+fontsize: 11pt
+geometry: margin=2.5cm
+mainfont: Libertinus Serif
+sansfont: Fira Sans
+monofont: Fira Mono
+colorlinks: true
+toc: true
+toc-depth: 2
+numbersections: true
+link-citations: true

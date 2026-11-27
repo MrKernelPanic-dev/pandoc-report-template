@@ -1,0 +1,9 @@
+# defaults/pdf.yaml
+from: markdown+smart
+to: pdf
+pdf-engine: lualatex
+standalone: true
+metadata-files:
+  - metadata.yaml
+citeproc: true
+resource-path: [".", "images"]
