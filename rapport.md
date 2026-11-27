@@ -40,6 +40,11 @@ La version 1 de l'API ne sera plus maintenue après juin 2027.
 ## Formats
 
 Les échanges se font en JSON, les exports en CSV.
+
+::: {.note title="Pagination"}
+Les listes sont paginées par curseur.
+:::
+
 Ce découpage est décrit par @fowler2002.
 D'autres approches existent [voir @evans2003, chap. 5].
 

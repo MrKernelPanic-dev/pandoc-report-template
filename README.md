@@ -22,7 +22,7 @@ Les options de génération sont rangées dans `defaults/pdf.yaml`, les réglage
 
 ```bash
 mkdir -p dist
-pandoc -d defaults/pdf.yaml --template=templates/rapport.latex -L filters/comment.lua rapport.md -o dist/rapport.pdf
+pandoc -d defaults/pdf.yaml --template=templates/rapport.latex -L filters/comment.lua -L filters/callout.lua rapport.md -o dist/rapport.pdf
 ```
 
 ## Installation du modèle
