@@ -1,0 +1,39 @@
+\begin{titlepage}
+\raggedright\sffamily
+$if(logo)$
+\includegraphics[height=2cm]{$logo$}\par
+\vspace{3cm}
+$else$
+\vspace*{5cm}
+$endif$
+{\color{accent}\rule{\linewidth}{2pt}}\par
+\vspace{1em}
+{\Huge\bfseries $title$\par}
+$if(subtitle)$
+\vspace{0.5em}
+{\Large $subtitle$\par}
+$endif$
+\vspace{2em}
+$for(author)$
+{\large $author$\par}
+$endfor$
+\vfill
+$if(abstract)$
+\begin{minipage}{\linewidth}
+\rmfamily $abstract$
+\end{minipage}
+\vspace{2em}
+
+$endif$
+\begin{tabular}{@{}ll}
+$if(version)$
+Version & $version$ \\
+$endif$
+$if(date)$
+Date & $date$ \\
+$endif$
+$if(confidentiality)$
+Diffusion & \textcolor{accent}{\textbf{$confidentiality$}} \\
+$endif$
+\end{tabular}
+\end{titlepage}

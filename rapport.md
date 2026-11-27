@@ -9,6 +9,18 @@ abstract: |
   Ce document décrit les points d'entrée de l'API de facturation,
   les formats d'échange et les codes d'erreur.
 bibliography: references.bib
+version: "2.3.0"
+confidentiality: Interne
+logo: images/logo.pdf
+revisions:
+  - version: "2.3.0"
+    date: 2026-11-08
+    author: J. Ticien
+    changes: Ajout des *webhooks*
+  - version: "2.2.0"
+    date: 2026-09-14
+    author: E. Vouar
+    changes: Pagination par curseur
 ---
 
 # Contexte

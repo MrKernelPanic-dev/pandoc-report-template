@@ -1,0 +1,11 @@
+\section*{Historique des révisions}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Version & Date & Auteur & Modifications \\
+\midrule
+$for(revisions)$
+$revisions.version$ & $revisions.date$ & $revisions.author$ & $revisions.changes$ \\
+$endfor$
+\bottomrule
+\end{tabular}
+\clearpage
