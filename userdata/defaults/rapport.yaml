@@ -1,0 +1,9 @@
+# Installé dans le dossier de données de pandoc : pandoc -d rapport note.md -o note.pdf
+from: markdown+smart
+to: pdf
+standalone: true
+pdf-engine: lualatex
+template: rapport
+metadata-files:
+  - ${USERDATA}/metadata/rapport.yaml
+citeproc: true

@@ -24,3 +24,13 @@ Les options de génération sont rangées dans `defaults/pdf.yaml`, les réglage
 mkdir -p dist
 pandoc -d defaults/pdf.yaml --template=templates/rapport.latex rapport.md -o dist/rapport.pdf
 ```
+
+## Installation du modèle
+
+`install.sh` copie le modèle, ses partiels et les réglages communs dans le dossier de données de pandoc
+(celui qu'indique la ligne `User data directory` de `pandoc --version`) :
+
+```bash
+./install.sh
+pandoc -d rapport note.md -o note.pdf
+```
