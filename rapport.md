@@ -25,6 +25,10 @@ revisions:
 
 # Contexte
 
+::: comment
+À vérifier avec l'équipe avant diffusion.
+:::
+
 Le service de facturation expose une API REST. Chaque requête est authentifiée par un jeton OAuth 2.0[^oauth].
 
 [^oauth]: Transmis dans l'en-tête `Authorization`.
