@@ -34,3 +34,14 @@ pandoc -d defaults/pdf.yaml rapport.md -o dist/rapport.pdf
 ./install.sh
 pandoc -d rapport note.md -o note.pdf
 ```
+
+### Page HTML
+
+La configuration commune à tous les formats n'arrive qu'à l'étape 22. En attendant, les filtres sont passés sur la ligne de commande :
+
+```bash
+pandoc -d defaults/html.yaml --metadata-file=metadata.yaml \
+  -L filters/include.lua -L filters/comment.lua -L filters/vars.lua \
+  -L filters/callout.lua -L filters/pagebreak.lua --citeproc \
+  rapport.md -o dist/rapport.html
+```

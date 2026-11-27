@@ -1,0 +1,6 @@
+# defaults/html.yaml
+to: html5
+css: styles/rapport.css
+embed-resources: true
+filters:
+  - filters/accent.lua
