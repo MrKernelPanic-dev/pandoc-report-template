@@ -1,0 +1,61 @@
+\documentclass[$for(babel-otherlangs)$$babel-otherlangs$,$endfor$$if(babel-lang)$$babel-lang$,$endif$$if(fontsize)$$fontsize$,$endif$$if(papersize)$$papersize$paper,$endif$$for(classoption)$$classoption$$sep$,$endfor$]{$documentclass$}
+
+% --- Couleur de la charte, utilisable dans tout le document
+\usepackage{xcolor}
+\definecolor{accent}{HTML}{$if(accent)$$accent$$else$1F4E79$endif$}
+
+\usepackage[$if(geometry)$$for(geometry)$$geometry$$sep$,$endfor$$else$margin=2.5cm$endif$]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tcolorbox}
+$if(numbersections)$
+\setcounter{secnumdepth}{3}
+$else$
+\setcounter{secnumdepth}{-\maxdimen}
+$endif$
+
+% --- Rendu du Markdown : polices, tableaux, code, listes (partiels de pandoc)
+$fonts.latex()$
+$font-settings.latex()$
+$common.latex()$
+
+% --- Titres dans la couleur de la charte
+\usepackage{titlesec}
+\titleformat*{\section}{\Large\bfseries\sffamily\color{accent}}
+\titleformat*{\subsection}{\large\bfseries\sffamily\color{accent}}
+
+% --- En-têtes et pieds de page
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily $title$}
+\fancyhead[R]{\small\sffamily $if(confidentiality)$\textcolor{accent}{\textbf{$confidentiality$}}$endif$}
+\fancyfoot[L]{\small\sffamily $if(version)$Version $version$$endif$}
+\fancyfoot[R]{\small\sffamily \thepage{} / \pageref*{LastPage}}
+
+$for(header-includes)$
+$header-includes$
+$endfor$
+$after-header-includes.latex()$
+$hypersetup.latex()$
+
+\begin{document}
+$titlepage.latex()$
+
+$if(revisions)$
+$historique.latex()$
+$endif$
+
+$if(toc)$
+\setcounter{tocdepth}{$toc-depth$}
+\tableofcontents
+\clearpage
+$endif$
+
+$body$
+
+$for(include-after)$
+$include-after$
+$endfor$
+\end{document}
