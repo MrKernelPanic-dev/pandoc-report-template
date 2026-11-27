@@ -64,6 +64,13 @@ $$T(n) = 2\,T(n/2) + O(n)$$
 
 Un mot [important]{.surligne} dans la phrase.
 
+# Points d'entrée
+
+```include
+chapitres/01-factures.md
+chapitres/02-clients.md
+```
+
 \newpage
 
 # Références {.unnumbered}
